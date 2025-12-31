@@ -3,45 +3,29 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Service Agenda (Privé) — Concierge Mode</title>
+  <title>Personal Concierge App</title>
   <style>
     :root{
-      --bg:#0b1220;
-      --card:#111a2e;
-      --muted:#9fb0d0;
-      --text:#eaf0ff;
-      --line:rgba(255,255,255,.10);
-      --ok:#35d07f;
-      --bad:#ff6b6b;
-      --shadow: 0 18px 45px rgba(0,0,0,.35);
-      --radius: 18px;
+      --bg:#0b1220; --muted:#9fb0d0; --text:#eaf0ff; --line:rgba(255,255,255,.10);
+      --shadow: 0 18px 45px rgba(0,0,0,.35); --radius: 18px;
     }
     *{box-sizing:border-box}
     body{
-      margin:0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
       background:
         radial-gradient(1200px 700px at 20% 0%, rgba(53,208,127,.18), transparent 60%),
         radial-gradient(900px 600px at 80% 10%, rgba(88,149,255,.18), transparent 55%),
         var(--bg);
-      color:var(--text);
-      min-height:100vh;
+      color:var(--text); min-height:100vh;
     }
-    header{
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 18px 14px 10px;
-    }
+    header{ max-width:900px; margin:0 auto; padding: 18px 14px 10px; }
     h1{ margin:0; font-size:18px; letter-spacing:.2px; }
     .sub{ margin-top:6px; color:var(--muted); font-size:13px; line-height:1.35; }
     .pill{
-      display:inline-flex; align-items:center; gap:8px;
-      padding:7px 10px; background: rgba(255,255,255,.06);
-      border:1px solid var(--line); border-radius:999px;
-      color:var(--muted); font-size:12px; white-space:nowrap;
-      margin-top:10px;
+      display:inline-flex; align-items:center; gap:8px; padding:7px 10px;
+      background: rgba(255,255,255,.06); border:1px solid var(--line);
+      border-radius:999px; color:var(--muted); font-size:12px; white-space:nowrap; margin-top:10px;
     }
-
     .wrap{ max-width:900px; margin:0 auto; padding: 8px 14px 30px; }
     .card{
       background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
@@ -49,68 +33,38 @@
       box-shadow: var(--shadow); overflow:hidden;
     }
     .hd{
-      padding: 12px 12px 10px;
-      border-bottom:1px solid var(--line);
-      display:flex; justify-content:space-between; align-items:center; gap:10px;
-      flex-wrap:wrap;
+      padding: 12px 12px 10px; border-bottom:1px solid var(--line);
+      display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
     }
     .hd h2{ margin:0; font-size:14px; letter-spacing:.2px; }
     .bd{ padding:12px; }
 
-    .tabs{
-      display:flex; gap:10px; flex-wrap:wrap;
-      padding: 10px 0 14px;
-    }
+    .tabs{ display:flex; gap:10px; flex-wrap:wrap; padding: 10px 0 14px; }
     .tabbtn{
-      border:1px solid rgba(255,255,255,.14);
-      background: rgba(255,255,255,.06);
-      color: var(--text);
-      padding: 10px 12px;
-      border-radius: 14px;
-      cursor:pointer;
-      font-size:13px;
-      transition: transform .04s ease, opacity .15s ease;
+      border:1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.06);
+      color: var(--text); padding: 10px 12px; border-radius: 14px; cursor:pointer; font-size:13px;
     }
-    .tabbtn:active{ transform: translateY(1px); }
-    .tabbtn.active{
-      border-color: rgba(53,208,127,.35);
-      background: rgba(53,208,127,.14);
-    }
+    .tabbtn.active{ border-color: rgba(53,208,127,.35); background: rgba(53,208,127,.14); }
 
     label{ display:block; color:var(--muted); font-size:12px; margin: 0 0 6px; }
     input, textarea, select{
-      width:100%;
-      border:1px solid rgba(255,255,255,.14);
-      background: rgba(10,18,36,.75);
-      color:var(--text);
-      padding:11px 12px;
-      border-radius: 14px;
-      outline:none;
-      font-size:14px;
+      width:100%; border:1px solid rgba(255,255,255,.14); background: rgba(10,18,36,.75);
+      color:var(--text); padding:11px 12px; border-radius: 14px; outline:none; font-size:14px;
     }
     textarea{ min-height: 72px; resize: vertical; }
     input::placeholder, textarea::placeholder{ color: rgba(159,176,208,.75); }
 
     .btns{ display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
     button{
-      border:1px solid rgba(255,255,255,.14);
-      background: rgba(255,255,255,.06);
-      color: var(--text);
-      padding: 10px 12px;
-      border-radius: 14px;
-      cursor:pointer;
-      font-size:13px;
-      transition: transform .04s ease, opacity .15s ease;
+      border:1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.06);
+      color: var(--text); padding: 10px 12px; border-radius: 14px; cursor:pointer; font-size:13px;
     }
-    button:active{ transform: translateY(1px); }
     button.ok{ border-color: rgba(53,208,127,.35); background: rgba(53,208,127,.14); }
     button.danger{ border-color: rgba(255,107,107,.35); background: rgba(255,107,107,.12); }
 
     .msg{
-      margin-top:10px; padding:10px 12px;
-      border-radius: 14px; border:1px solid var(--line);
-      background: rgba(255,255,255,.05);
-      color: var(--muted); font-size:12px; display:none;
+      margin-top:10px; padding:10px 12px; border-radius: 14px; border:1px solid var(--line);
+      background: rgba(255,255,255,.05); color: var(--muted); font-size:12px; display:none;
     }
     .msg.show{ display:block; }
     .msg.ok{ border-color: rgba(53,208,127,.35); color:#c8ffe1; background: rgba(53,208,127,.10); }
@@ -120,43 +74,28 @@
     .panel.show{ display:block; }
 
     .infoBox{
-      margin-top:12px;
-      border:1px solid var(--line);
-      background: rgba(255,255,255,.04);
-      border-radius: 16px;
-      padding: 12px;
-      display:none;
+      margin-top:12px; border:1px solid var(--line); background: rgba(255,255,255,.04);
+      border-radius: 16px; padding: 12px; display:none;
     }
     .infoBox.show{ display:block; }
     .badge{
-      display:inline-flex; padding:6px 10px;
-      border-radius:999px;
-      border:1px solid rgba(255,255,255,.14);
-      background: rgba(255,255,255,.05);
-      font-size:12px; white-space:nowrap;
-      color: var(--text);
+      display:inline-flex; padding:6px 10px; border-radius:999px; border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.05); font-size:12px; white-space:nowrap; color: var(--text);
     }
     .meta{ color:var(--muted); font-size:12px; line-height:1.4; margin-top:8px; }
     .actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
     a.smalllink{
-      display:inline-block;
-      color:#cfe0ff; text-decoration:none;
-      border-bottom:1px solid rgba(207,224,255,.35);
-      padding-bottom:2px;
+      display:inline-block; color:#cfe0ff; text-decoration:none;
+      border-bottom:1px solid rgba(207,224,255,.35); padding-bottom:2px;
     }
-    .tinyRow{
-      display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:8px;
-      color:var(--muted); font-size:12px;
-    }
+    .tinyRow{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:8px; color:var(--muted); font-size:12px; }
     .spacer{ height:10px; }
   </style>
 </head>
 <body>
 <header>
-  <h1>Service Agenda (Privé) — Concierge Mode</h1>
-  <div class="sub">
-    Alleen 2 schermen: <b>Invoer</b> en <b>Oproepen</b>. Geen lange lijst. Alles blijft lokaal (geen backend).
-  </div>
+  <h1 id="appTitle">Personal Concierge App</h1>
+  <div class="sub" id="appSubtitle">Invoer + Oproepen. Alles blijft lokaal op dit toestel.</div>
   <div class="pill" id="countsPill">0 contacten • 0 categorieën</div>
 
   <div class="tabs">
@@ -181,22 +120,22 @@
       <div class="panel show" id="panelAdd">
         <form id="formAdd" autocomplete="off">
           <div style="margin-bottom:10px;">
-            <label for="company">Naam bedrijf</label>
+            <label id="lblCompany" for="company">Naam bedrijf</label>
             <input id="company" placeholder="Bijv. ABC Bouw" required maxlength="80" />
           </div>
 
           <div style="margin-bottom:10px;">
-            <label for="owner">Naam eigenaar</label>
+            <label id="lblOwner" for="owner">Naam eigenaar</label>
             <input id="owner" placeholder="Bijv. John Martis" required maxlength="80" />
           </div>
 
           <div style="margin-bottom:10px;">
-            <label for="phone">Telefoon</label>
+            <label id="lblPhone" for="phone">Telefoon</label>
             <input id="phone" placeholder="+599 7 123 4567" required maxlength="30" />
           </div>
 
           <div style="margin-bottom:10px;">
-            <label for="service">Service</label>
+            <label id="lblService" for="service">Service</label>
             <textarea id="service" placeholder="Bijv. blokwerk, fundering, pleister; of: schilderwerk binnen/buiten" required maxlength="220"></textarea>
           </div>
 
@@ -243,17 +182,12 @@
             📞 <a class="smalllink" id="linkTel" href="#">Bel</a>
             &nbsp;•&nbsp;
             💬 <a class="smalllink" id="linkWa" target="_blank" rel="noopener" href="#">WhatsApp</a>
-            <div style="margin-top:8px;">
-              <b>Tel:</b> <span id="infoPhone">—</span>
-            </div>
-            <div style="margin-top:6px;">
-              <b>Service:</b> <span id="infoService">—</span>
-            </div>
+            <div style="margin-top:8px;"><b>Tel:</b> <span id="infoPhone">—</span></div>
+            <div style="margin-top:6px;"><b>Service:</b> <span id="infoService">—</span></div>
           </div>
 
           <div class="actions">
-            <button type="button" id="copyBtn">Kopieer contact</button>
-            <button type="button" class="secondary" id="copyIntroBtn">Kopieer intro-bericht</button>
+            <button type="button" id="shareWaBtn">Stuur via WhatsApp</button>
             <button type="button" id="editBtn">Bewerk</button>
           </div>
         </div>
@@ -266,20 +200,62 @@
 
 <script>
 (() => {
-  const STORAGE_KEY = "service_agenda_concierge_v1";
+  // ============================================================
+  // ✅ CONFIG — DIT IS HET ENIGE DAT JE PER PERSOON WIJZIGT
+  // ============================================================
+  const CONFIG = {
+    appTitle: "Service Agenda (Privé) — Bonaire",
+    subtitle: "Invoer + Oproepen (concierge). Alles blijft lokaal op dit toestel.",
+    // Unieke opslag-sleutel per “project”. Zet dit anders bij elke nieuwe persoonlijke app.
+    storageKey: "concierge_service_agenda_v1_PURCY_TEMPLATE",
 
-  // Keywords -> categorie (zelfde idee als eerder)
-  const CATEGORY_RULES = [
-    { cat: "Metselaar",    keys: ["metsel","metselaar","blok","bloki","cement","fundering","foundation","steen","brick","beton","concrete","muur","wall","pleister","plaster"] },
-    { cat: "Schilder",     keys: ["schilder","paint","verf","lak","coating","spuit","spuiten","latex"] },
-    { cat: "Timmerman",    keys: ["timmer","hout","wood","deur","doors","kast","keuken","kitchen","meubel","meubels","dak","roof","frame","kozijn"] },
-    { cat: "Elektricien",  keys: ["elek","electric","electra","stroom","kabel","meterkast","groepenkast","stopcontact","lamp","lights","panel"] },
-    { cat: "Loodgieter",   keys: ["loodg","plumbing","water","pijp","pipe","riol","sewer","toilet","lek","leak","boiler","kraan","sink","shower"] },
-    { cat: "Airco",        keys: ["airco","ac","a/c","klimaat","cooling","refrigeration","koeling","split unit"] },
-    { cat: "Tegelzetter",  keys: ["tegel","tiles","tiling","vloer","flooring","baksteen vloer","brick flooring","plavuizen"] },
-    { cat: "Algemeen onderhoud", keys: ["onderhoud","maintenance","handyman","klus","repair","reparatie","allround"] },
-  ];
-  const DEFAULT_CAT = "Overig";
+    // Labels (optioneel aanpassen)
+    labels: {
+      company: "Naam bedrijf",
+      owner: "Naam eigenaar",
+      phone: "Telefoon",
+      service: "Service"
+    },
+
+    // Default categorie als niks matcht
+    defaultCategory: "Overig",
+
+    // Keywords → categorie (pas dit aan per project)
+    categoryRules: [
+      { cat: "Metselaar", keys: ["metsel","metselaar","blok","bloki","cement","fundering","foundation","steen","brick","beton","concrete","muur","wall","pleister","plaster"] },
+      { cat: "Schilder", keys: ["schilder","paint","verf","lak","coating","spuit","spuiten","latex"] },
+      { cat: "Timmerman", keys: ["timmer","hout","wood","deur","doors","kast","keuken","kitchen","meubel","meubels","dak","roof","frame","kozijn"] },
+      { cat: "Elektricien", keys: ["elek","electric","electra","stroom","kabel","meterkast","groepenkast","stopcontact","lamp","lights","panel"] },
+      { cat: "Loodgieter", keys: ["loodg","plumbing","water","pijp","pipe","riol","sewer","toilet","lek","leak","boiler","kraan","sink","shower"] },
+      { cat: "Airco", keys: ["airco","ac","a/c","klimaat","cooling","refrigeration","koeling","split unit"] },
+      { cat: "Tegelzetter", keys: ["tegel","tiles","tiling","vloer","flooring","baksteen vloer","brick flooring","plavuizen"] },
+      { cat: "Algemeen onderhoud", keys: ["onderhoud","maintenance","handyman","klus","repair","reparatie","allround"] },
+    ],
+
+    // WhatsApp intro template (1 klik → WhatsApp open met tekst)
+    // Je kunt dit NL/EN/Papiamentu maken.
+    // Beschikbare velden: {company} {owner} {phone} {service} {category}
+    whatsappIntroTemplate:
+`Bon dia!
+Mi ta introduci bo ku {company}.
+E dueño ta {owner}.
+E ta hasi: {service}.
+Tel: {phone}
+Bendishon!`,
+
+    // Export bestandsnaam prefix
+    exportFilePrefix: "service-agenda"
+  };
+  // ============================================================
+
+  // Apply config to UI
+  document.title = CONFIG.appTitle;
+  document.getElementById("appTitle").textContent = CONFIG.appTitle;
+  document.getElementById("appSubtitle").textContent = CONFIG.subtitle;
+  document.getElementById("lblCompany").textContent = CONFIG.labels.company;
+  document.getElementById("lblOwner").textContent = CONFIG.labels.owner;
+  document.getElementById("lblPhone").textContent = CONFIG.labels.phone;
+  document.getElementById("lblService").textContent = CONFIG.labels.service;
 
   const $ = (id) => document.getElementById(id);
   const uid = () => "c_" + Math.random().toString(16).slice(2) + Date.now().toString(16);
@@ -289,36 +265,36 @@
   const phoneNorm = (s) => trim(s).replace(/\s+/g, " ");
 
   let items = loadAll();
-  let editingId = null;       // voor Invoer-bewerk
-  let selectedId = null;      // voor Oproepen-selectie
+  let editingId = null;
+  let selectedId = null;
 
   function showMsg(which, text, type=""){
     const m = which === "add" ? $("msgAdd") : $("msgCall");
     m.className = "msg show" + (type ? " " + type : "");
     m.textContent = text;
     clearTimeout(showMsg._t);
-    showMsg._t = setTimeout(() => m.className = "msg", 2400);
+    showMsg._t = setTimeout(() => m.className = "msg", 2200);
   }
 
   function loadAll(){
     try{
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(CONFIG.storageKey);
       const data = raw ? JSON.parse(raw) : [];
       return Array.isArray(data) ? data : [];
     }catch(e){ return []; }
   }
   function saveAll(list){
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    localStorage.setItem(CONFIG.storageKey, JSON.stringify(list));
   }
 
   function detectCategory(serviceText){
     const s = lower(serviceText);
-    for (const rule of CATEGORY_RULES){
+    for (const rule of CONFIG.categoryRules){
       for (const k of rule.keys){
         if (s.includes(k)) return rule.cat;
       }
     }
-    return DEFAULT_CAT;
+    return CONFIG.defaultCategory;
   }
 
   function updateCounts(){
@@ -338,6 +314,18 @@
   function waLink(phone){
     const digits = phone.replace(/[^\d]/g,"");
     return digits ? `https://wa.me/${digits}` : "#";
+  }
+
+  function activeTab(){
+    return $("tabAdd").classList.contains("active") ? "add" : "call";
+  }
+  function switchTab(which){
+    $("tabAdd").classList.toggle("active", which === "add");
+    $("tabCall").classList.toggle("active", which === "call");
+    $("panelAdd").classList.toggle("show", which === "add");
+    $("panelCall").classList.toggle("show", which === "call");
+    $("panelTitle").textContent = which === "add" ? "Invoer" : "Oproepen";
+    if(which === "call") refreshCallUI();
   }
 
   function resetAddForm(){
@@ -383,22 +371,19 @@
     const phone = phoneNorm($("phone").value);
     const service = trim($("service").value);
 
-    if(!company) return showMsg("add","Vul naam bedrijf in.","bad");
-    if(!owner) return showMsg("add","Vul naam eigenaar in.","bad");
-    if(!phone) return showMsg("add","Vul telefoon in.","bad");
-    if(!service) return showMsg("add","Vul service in.","bad");
+    if(!company) return showMsg("add",`Vul ${CONFIG.labels.company.toLowerCase()} in.`,"bad");
+    if(!owner) return showMsg("add",`Vul ${CONFIG.labels.owner.toLowerCase()} in.`,"bad");
+    if(!phone) return showMsg("add",`Vul ${CONFIG.labels.phone.toLowerCase()} in.`,"bad");
+    if(!service) return showMsg("add",`Vul ${CONFIG.labels.service.toLowerCase()} in.`,"bad");
 
     const category = detectCategory(service);
 
     if(editingId){
-      items = items.map(x => x.id === editingId ? {
-        ...x, company, owner, phone, service, category,
-        updatedAt: nowISO()
-      } : x);
+      items = items.map(x => x.id === editingId ? { ...x, company, owner, phone, service, category, updatedAt: nowISO() } : x);
       saveAll(items);
       refreshCallUI(category, editingId);
       resetAddForm();
-      showMsg("add", `Bijgewerkt ✅ (Categorie: ${category})`, "ok");
+      showMsg("add", `Bijgewerkt ✅ (${category})`, "ok");
       updateCounts();
       return;
     }
@@ -406,52 +391,29 @@
     const dup = items.find(x => lower(x.phone) === lower(phone) && lower(x.company) === lower(company));
     if(dup) return showMsg("add","Deze combinatie bedrijf + tel bestaat al.","bad");
 
-    const entry = {
-      id: uid(),
-      company, owner, phone, service,
-      category,
-      createdAt: nowISO(),
-      updatedAt: nowISO()
-    };
+    const entry = { id: uid(), company, owner, phone, service, category, createdAt: nowISO(), updatedAt: nowISO() };
     items.push(entry);
     saveAll(items);
     refreshCallUI(category, entry.id);
     resetAddForm();
-    showMsg("add", `Toegevoegd ✅ (Categorie: ${category})`, "ok");
+    showMsg("add", `Toegevoegd ✅ (${category})`, "ok");
     updateCounts();
   }
 
-  function activeTab(){
-    return $("tabAdd").classList.contains("active") ? "add" : "call";
-  }
-
-  function switchTab(which){
-    $("tabAdd").classList.toggle("active", which === "add");
-    $("tabCall").classList.toggle("active", which === "call");
-    $("panelAdd").classList.toggle("show", which === "add");
-    $("panelCall").classList.toggle("show", which === "call");
-    $("panelTitle").textContent = which === "add" ? "Invoer" : "Oproepen";
-    if(which === "call") refreshCallUI();
-  }
-
   function refreshCallUI(preselectCategory=null, preselectId=null){
-    // build category dropdown
     const cats = uniqueCategories();
     const catSel = $("catSelect");
     const prevCat = preselectCategory || catSel.value || "";
     catSel.innerHTML = `<option value="" disabled ${prevCat? "" : "selected"}>Kies categorie…</option>`;
     cats.forEach(c => {
       const opt = document.createElement("option");
-      opt.value = c;
-      opt.textContent = c;
+      opt.value = c; opt.textContent = c;
       catSel.appendChild(opt);
     });
 
-    // select category if exists
     if(prevCat && cats.includes(prevCat)) catSel.value = prevCat;
     else catSel.value = "";
 
-    // rebuild business dropdown
     rebuildBizDropdown(preselectId);
     updateCounts();
   }
@@ -469,17 +431,13 @@
       return;
     }
 
-    const inCat = items
-      .filter(x => x.category === cat)
-      .sort((a,b) => a.company.localeCompare(b.company));
-
+    const inCat = items.filter(x => x.category === cat).sort((a,b)=>a.company.localeCompare(b.company));
     bizSel.disabled = false;
     bizSel.innerHTML = `<option value="" disabled selected>Kies bedrijf…</option>`;
 
     inCat.forEach(x => {
       const opt = document.createElement("option");
-      opt.value = x.id;
-      opt.textContent = x.company;
+      opt.value = x.id; opt.textContent = x.company;
       bizSel.appendChild(opt);
     });
 
@@ -506,26 +464,24 @@
     $("infoBox").classList.add("show");
   }
 
-  async function copyText(text){
-    try{
-      await navigator.clipboard.writeText(text);
-      showMsg("call","Gekopieerd ✅","ok");
-    }catch(e){
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      ta.remove();
-      showMsg("call","Gekopieerd ✅","ok");
-    }
+  function fillTemplate(tpl, x){
+    return tpl
+      .replaceAll("{company}", x.company)
+      .replaceAll("{owner}", x.owner)
+      .replaceAll("{phone}", x.phone)
+      .replaceAll("{service}", x.service)
+      .replaceAll("{category}", x.category);
+  }
+
+  function shareViaWhatsApp(x){
+    const msg = fillTemplate(CONFIG.whatsappIntroTemplate, x);
+    const waUrl = "https://wa.me/?text=" + encodeURIComponent(msg);
+    window.open(waUrl, "_blank");
   }
 
   function exportCSV(){
     const rows = [["Categorie","Bedrijf","Eigenaar","Telefoon","Service","CreatedAt","UpdatedAt"]];
-    items.forEach(x => rows.push([
-      x.category, x.company, x.owner, x.phone, x.service, x.createdAt||"", x.updatedAt||""
-    ]));
+    items.forEach(x => rows.push([x.category, x.company, x.owner, x.phone, x.service, x.createdAt||"", x.updatedAt||""]));
     const csv = rows.map(r => r.map(cell => {
       const s = String(cell ?? "");
       return /[",\n]/.test(s) ? `"${s.replaceAll('"','""')}"` : s;
@@ -535,7 +491,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `service-agenda-${new Date().toISOString().slice(0,10)}.csv`;
+    a.download = `${CONFIG.exportFilePrefix}-${new Date().toISOString().slice(0,10)}.csv`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -554,17 +510,7 @@
     updateCounts();
   }
 
-  // Intro template (super handig)
-  function makeIntroMessage(x){
-    return [
-      `Bon dia! Mi ta introduci bo ku ${x.company}.`,
-      `E ta hasi: ${x.service}.`,
-      `Bo por tuma kontakto ku e dueño: ${x.owner} (${x.phone}).`,
-      `Bendishon!`
-    ].join("\n");
-  }
-
-  // EVENTS
+  // Events
   $("tabAdd").addEventListener("click", () => switchTab("add"));
   $("tabCall").addEventListener("click", () => switchTab("call"));
 
@@ -575,24 +521,11 @@
   $("catSelect").addEventListener("change", () => rebuildBizDropdown());
   $("bizSelect").addEventListener("change", () => showSelected($("bizSelect").value));
 
-  $("copyBtn").addEventListener("click", () => {
+  $("shareWaBtn").addEventListener("click", () => {
     if(!selectedId) return;
     const x = items.find(i => i.id === selectedId);
     if(!x) return;
-    const text = [
-      `${x.category} — ${x.company}`,
-      `Eigenaar: ${x.owner}`,
-      `Tel: ${x.phone}`,
-      `Service: ${x.service}`
-    ].join("\n");
-    copyText(text);
-  });
-
-  $("copyIntroBtn").addEventListener("click", () => {
-    if(!selectedId) return;
-    const x = items.find(i => i.id === selectedId);
-    if(!x) return;
-    copyText(makeIntroMessage(x));
+    shareViaWhatsApp(x);
   });
 
   $("editBtn").addEventListener("click", () => {
@@ -603,7 +536,7 @@
   $("exportBtn").addEventListener("click", () => exportCSV());
   $("clearAllBtn").addEventListener("click", () => clearAll());
 
-  // INIT
+  // Init
   updateCounts();
   refreshCallUI();
   resetAddForm();
