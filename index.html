@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Service Agenda (Privé) — Concierge Mode</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#111a2e;
+      --muted:#9fb0d0;
+      --text:#eaf0ff;
+      --line:rgba(255,255,255,.10);
+      --ok:#35d07f;
+      --bad:#ff6b6b;
+      --shadow: 0 18px 45px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1200px 700px at 20% 0%, rgba(53,208,127,.18), transparent 60%),
+        radial-gradient(900px 600px at 80% 10%, rgba(88,149,255,.18), transparent 55%),
+        var(--bg);
+      color:var(--text);
+      min-height:100vh;
+    }
+    header{
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 18px 14px 10px;
+    }
+    h1{ margin:0; font-size:18px; letter-spacing:.2px; }
+    .sub{ margin-top:6px; color:var(--muted); font-size:13px; line-height:1.35; }
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:7px 10px; background: rgba(255,255,255,.06);
+      border:1px solid var(--line); border-radius:999px;
+      color:var(--muted); font-size:12px; white-space:nowrap;
+      margin-top:10px;
+    }
+
+    .wrap{ max-width:900px; margin:0 auto; padding: 8px 14px 30px; }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid var(--line); border-radius: var(--radius);
+      box-shadow: var(--shadow); overflow:hidden;
+    }
+    .hd{
+      padding: 12px 12px 10px;
+      border-bottom:1px solid var(--line);
+      display:flex; justify-content:space-between; align-items:center; gap:10px;
+      flex-wrap:wrap;
+    }
+    .hd h2{ margin:0; font-size:14px; letter-spacing:.2px; }
+    .bd{ padding:12px; }
+
+    .tabs{
+      display:flex; gap:10px; flex-wrap:wrap;
+      padding: 10px 0 14px;
+    }
+    .tabbtn{
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 14px;
+      cursor:pointer;
+      font-size:13px;
+      transition: transform .04s ease, opacity .15s ease;
+    }
+    .tabbtn:active{ transform: translateY(1px); }
+    .tabbtn.active{
+      border-color: rgba(53,208,127,.35);
+      background: rgba(53,208,127,.14);
+    }
+
+    label{ display:block; color:var(--muted); font-size:12px; margin: 0 0 6px; }
+    input, textarea, select{
+      width:100%;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(10,18,36,.75);
+      color:var(--text);
+      padding:11px 12px;
+      border-radius: 14px;
+      outline:none;
+      font-size:14px;
+    }
+    textarea{ min-height: 72px; resize: vertical; }
+    input::placeholder, textarea::placeholder{ color: rgba(159,176,208,.75); }
+
+    .btns{ display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+    button{
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 14px;
+      cursor:pointer;
+      font-size:13px;
+      transition: transform .04s ease, opacity .15s ease;
+    }
+    button:active{ transform: translateY(1px); }
+    button.ok{ border-color: rgba(53,208,127,.35); background: rgba(53,208,127,.14); }
+    button.danger{ border-color: rgba(255,107,107,.35); background: rgba(255,107,107,.12); }
+
+    .msg{
+      margin-top:10px; padding:10px 12px;
+      border-radius: 14px; border:1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      color: var(--muted); font-size:12px; display:none;
+    }
+    .msg.show{ display:block; }
+    .msg.ok{ border-color: rgba(53,208,127,.35); color:#c8ffe1; background: rgba(53,208,127,.10); }
+    .msg.bad{ border-color: rgba(255,107,107,.35); color:#ffd1d1; background: rgba(255,107,107,.10); }
+
+    .panel{ display:none; }
+    .panel.show{ display:block; }
+
+    .infoBox{
+      margin-top:12px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      border-radius: 16px;
+      padding: 12px;
+      display:none;
+    }
+    .infoBox.show{ display:block; }
+    .badge{
+      display:inline-flex; padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.05);
+      font-size:12px; white-space:nowrap;
+      color: var(--text);
+    }
+    .meta{ color:var(--muted); font-size:12px; line-height:1.4; margin-top:8px; }
+    .actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+    a.smalllink{
+      display:inline-block;
+      color:#cfe0ff; text-decoration:none;
+      border-bottom:1px solid rgba(207,224,255,.35);
+      padding-bottom:2px;
+    }
+    .tinyRow{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:8px;
+      color:var(--muted); font-size:12px;
+    }
+    .spacer{ height:10px; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Service Agenda (Privé) — Concierge Mode</h1>
+  <div class="sub">
+    Alleen 2 schermen: <b>Invoer</b> en <b>Oproepen</b>. Geen lange lijst. Alles blijft lokaal (geen backend).
+  </div>
+  <div class="pill" id="countsPill">0 contacten • 0 categorieën</div>
+
+  <div class="tabs">
+    <button class="tabbtn active" id="tabAdd" type="button">Invoer</button>
+    <button class="tabbtn" id="tabCall" type="button">Oproepen</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <div class="hd">
+      <h2 id="panelTitle">Invoer</h2>
+      <div class="tinyRow">
+        <span>Backup:</span>
+        <button type="button" id="exportBtn">Export CSV</button>
+        <button type="button" class="danger" id="clearAllBtn">Wis alles</button>
+      </div>
+    </div>
+
+    <div class="bd">
+      <!-- INVOER -->
+      <div class="panel show" id="panelAdd">
+        <form id="formAdd" autocomplete="off">
+          <div style="margin-bottom:10px;">
+            <label for="company">Naam bedrijf</label>
+            <input id="company" placeholder="Bijv. ABC Bouw" required maxlength="80" />
+          </div>
+
+          <div style="margin-bottom:10px;">
+            <label for="owner">Naam eigenaar</label>
+            <input id="owner" placeholder="Bijv. John Martis" required maxlength="80" />
+          </div>
+
+          <div style="margin-bottom:10px;">
+            <label for="phone">Telefoon</label>
+            <input id="phone" placeholder="+599 7 123 4567" required maxlength="30" />
+          </div>
+
+          <div style="margin-bottom:10px;">
+            <label for="service">Service</label>
+            <textarea id="service" placeholder="Bijv. blokwerk, fundering, pleister; of: schilderwerk binnen/buiten" required maxlength="220"></textarea>
+          </div>
+
+          <div class="btns">
+            <button class="ok" type="submit" id="saveBtn">SAVE</button>
+            <button type="button" id="resetBtn">Reset</button>
+            <button type="button" class="danger" id="deleteBtn" style="display:none;">Verwijderen</button>
+          </div>
+
+          <div class="msg" id="msgAdd"></div>
+        </form>
+      </div>
+
+      <!-- OPROEPEN -->
+      <div class="panel" id="panelCall">
+        <div>
+          <label for="catSelect">Categorie</label>
+          <select id="catSelect">
+            <option value="" selected disabled>Kies categorie…</option>
+          </select>
+        </div>
+
+        <div class="spacer"></div>
+
+        <div>
+          <label for="bizSelect">Bedrijf</label>
+          <select id="bizSelect" disabled>
+            <option value="" selected disabled>Kies eerst categorie…</option>
+          </select>
+        </div>
+
+        <div class="infoBox" id="infoBox">
+          <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; align-items:center;">
+            <div>
+              <div style="font-weight:800; letter-spacing:.2px;" id="infoCompany">—</div>
+              <div class="meta">
+                <span class="badge" id="infoCat">—</span>
+                <span style="margin-left:8px;">Eigenaar: <b id="infoOwner">—</b></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="meta" style="margin-top:10px;">
+            📞 <a class="smalllink" id="linkTel" href="#">Bel</a>
+            &nbsp;•&nbsp;
+            💬 <a class="smalllink" id="linkWa" target="_blank" rel="noopener" href="#">WhatsApp</a>
+            <div style="margin-top:8px;">
+              <b>Tel:</b> <span id="infoPhone">—</span>
+            </div>
+            <div style="margin-top:6px;">
+              <b>Service:</b> <span id="infoService">—</span>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" id="copyBtn">Kopieer contact</button>
+            <button type="button" class="secondary" id="copyIntroBtn">Kopieer intro-bericht</button>
+            <button type="button" id="editBtn">Bewerk</button>
+          </div>
+        </div>
+
+        <div class="msg" id="msgCall"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const STORAGE_KEY = "service_agenda_concierge_v1";
+
+  // Keywords -> categorie (zelfde idee als eerder)
+  const CATEGORY_RULES = [
+    { cat: "Metselaar",    keys: ["metsel","metselaar","blok","bloki","cement","fundering","foundation","steen","brick","beton","concrete","muur","wall","pleister","plaster"] },
+    { cat: "Schilder",     keys: ["schilder","paint","verf","lak","coating","spuit","spuiten","latex"] },
+    { cat: "Timmerman",    keys: ["timmer","hout","wood","deur","doors","kast","keuken","kitchen","meubel","meubels","dak","roof","frame","kozijn"] },
+    { cat: "Elektricien",  keys: ["elek","electric","electra","stroom","kabel","meterkast","groepenkast","stopcontact","lamp","lights","panel"] },
+    { cat: "Loodgieter",   keys: ["loodg","plumbing","water","pijp","pipe","riol","sewer","toilet","lek","leak","boiler","kraan","sink","shower"] },
+    { cat: "Airco",        keys: ["airco","ac","a/c","klimaat","cooling","refrigeration","koeling","split unit"] },
+    { cat: "Tegelzetter",  keys: ["tegel","tiles","tiling","vloer","flooring","baksteen vloer","brick flooring","plavuizen"] },
+    { cat: "Algemeen onderhoud", keys: ["onderhoud","maintenance","handyman","klus","repair","reparatie","allround"] },
+  ];
+  const DEFAULT_CAT = "Overig";
+
+  const $ = (id) => document.getElementById(id);
+  const uid = () => "c_" + Math.random().toString(16).slice(2) + Date.now().toString(16);
+  const nowISO = () => new Date().toISOString();
+  const trim = (s) => (s || "").trim();
+  const lower = (s) => trim(s).toLowerCase();
+  const phoneNorm = (s) => trim(s).replace(/\s+/g, " ");
+
+  let items = loadAll();
+  let editingId = null;       // voor Invoer-bewerk
+  let selectedId = null;      // voor Oproepen-selectie
+
+  function showMsg(which, text, type=""){
+    const m = which === "add" ? $("msgAdd") : $("msgCall");
+    m.className = "msg show" + (type ? " " + type : "");
+    m.textContent = text;
+    clearTimeout(showMsg._t);
+    showMsg._t = setTimeout(() => m.className = "msg", 2400);
+  }
+
+  function loadAll(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const data = raw ? JSON.parse(raw) : [];
+      return Array.isArray(data) ? data : [];
+    }catch(e){ return []; }
+  }
+  function saveAll(list){
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+  }
+
+  function detectCategory(serviceText){
+    const s = lower(serviceText);
+    for (const rule of CATEGORY_RULES){
+      for (const k of rule.keys){
+        if (s.includes(k)) return rule.cat;
+      }
+    }
+    return DEFAULT_CAT;
+  }
+
+  function updateCounts(){
+    const cats = new Set(items.map(x => x.category));
+    $("countsPill").textContent = `${items.length} contacten • ${cats.size} categorieën`;
+  }
+
+  function uniqueCategories(){
+    const set = new Set(items.map(x => x.category));
+    return Array.from(set).sort((a,b)=>a.localeCompare(b));
+  }
+
+  function telLink(phone){
+    const p = phone.replace(/[^\d+]/g,"");
+    return p ? `tel:${p}` : "#";
+  }
+  function waLink(phone){
+    const digits = phone.replace(/[^\d]/g,"");
+    return digits ? `https://wa.me/${digits}` : "#";
+  }
+
+  function resetAddForm(){
+    editingId = null;
+    $("panelTitle").textContent = activeTab() === "add" ? "Invoer" : "Oproepen";
+    $("deleteBtn").style.display = "none";
+    $("saveBtn").textContent = "SAVE";
+    $("formAdd").reset();
+  }
+
+  function startEditInAdd(id){
+    const x = items.find(i => i.id === id);
+    if(!x) return;
+    editingId = id;
+    switchTab("add");
+    $("panelTitle").textContent = "Invoer (bewerken)";
+    $("deleteBtn").style.display = "inline-block";
+    $("saveBtn").textContent = "Update";
+    $("company").value = x.company;
+    $("owner").value = x.owner;
+    $("phone").value = x.phone;
+    $("service").value = x.service;
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+
+  function deleteEditing(){
+    if(!editingId) return;
+    const x = items.find(i => i.id === editingId);
+    if(!x) return;
+    const ok = confirm(`Verwijderen?\n\n${x.category} — ${x.company}\nEigenaar: ${x.owner}\nTel: ${x.phone}`);
+    if(!ok) return;
+    items = items.filter(i => i.id !== editingId);
+    saveAll(items);
+    refreshCallUI();
+    resetAddForm();
+    showMsg("add", "Verwijderd 🗑️", "ok");
+    updateCounts();
+  }
+
+  function upsert(){
+    const company = trim($("company").value);
+    const owner = trim($("owner").value);
+    const phone = phoneNorm($("phone").value);
+    const service = trim($("service").value);
+
+    if(!company) return showMsg("add","Vul naam bedrijf in.","bad");
+    if(!owner) return showMsg("add","Vul naam eigenaar in.","bad");
+    if(!phone) return showMsg("add","Vul telefoon in.","bad");
+    if(!service) return showMsg("add","Vul service in.","bad");
+
+    const category = detectCategory(service);
+
+    if(editingId){
+      items = items.map(x => x.id === editingId ? {
+        ...x, company, owner, phone, service, category,
+        updatedAt: nowISO()
+      } : x);
+      saveAll(items);
+      refreshCallUI(category, editingId);
+      resetAddForm();
+      showMsg("add", `Bijgewerkt ✅ (Categorie: ${category})`, "ok");
+      updateCounts();
+      return;
+    }
+
+    const dup = items.find(x => lower(x.phone) === lower(phone) && lower(x.company) === lower(company));
+    if(dup) return showMsg("add","Deze combinatie bedrijf + tel bestaat al.","bad");
+
+    const entry = {
+      id: uid(),
+      company, owner, phone, service,
+      category,
+      createdAt: nowISO(),
+      updatedAt: nowISO()
+    };
+    items.push(entry);
+    saveAll(items);
+    refreshCallUI(category, entry.id);
+    resetAddForm();
+    showMsg("add", `Toegevoegd ✅ (Categorie: ${category})`, "ok");
+    updateCounts();
+  }
+
+  function activeTab(){
+    return $("tabAdd").classList.contains("active") ? "add" : "call";
+  }
+
+  function switchTab(which){
+    $("tabAdd").classList.toggle("active", which === "add");
+    $("tabCall").classList.toggle("active", which === "call");
+    $("panelAdd").classList.toggle("show", which === "add");
+    $("panelCall").classList.toggle("show", which === "call");
+    $("panelTitle").textContent = which === "add" ? "Invoer" : "Oproepen";
+    if(which === "call") refreshCallUI();
+  }
+
+  function refreshCallUI(preselectCategory=null, preselectId=null){
+    // build category dropdown
+    const cats = uniqueCategories();
+    const catSel = $("catSelect");
+    const prevCat = preselectCategory || catSel.value || "";
+    catSel.innerHTML = `<option value="" disabled ${prevCat? "" : "selected"}>Kies categorie…</option>`;
+    cats.forEach(c => {
+      const opt = document.createElement("option");
+      opt.value = c;
+      opt.textContent = c;
+      catSel.appendChild(opt);
+    });
+
+    // select category if exists
+    if(prevCat && cats.includes(prevCat)) catSel.value = prevCat;
+    else catSel.value = "";
+
+    // rebuild business dropdown
+    rebuildBizDropdown(preselectId);
+    updateCounts();
+  }
+
+  function rebuildBizDropdown(preselectId=null){
+    const cat = $("catSelect").value;
+    const bizSel = $("bizSelect");
+
+    $("infoBox").classList.remove("show");
+    selectedId = null;
+
+    if(!cat){
+      bizSel.disabled = true;
+      bizSel.innerHTML = `<option value="" selected disabled>Kies eerst categorie…</option>`;
+      return;
+    }
+
+    const inCat = items
+      .filter(x => x.category === cat)
+      .sort((a,b) => a.company.localeCompare(b.company));
+
+    bizSel.disabled = false;
+    bizSel.innerHTML = `<option value="" disabled selected>Kies bedrijf…</option>`;
+
+    inCat.forEach(x => {
+      const opt = document.createElement("option");
+      opt.value = x.id;
+      opt.textContent = x.company;
+      bizSel.appendChild(opt);
+    });
+
+    if(preselectId && inCat.some(x => x.id === preselectId)){
+      bizSel.value = preselectId;
+      showSelected(preselectId);
+    }
+  }
+
+  function showSelected(id){
+    const x = items.find(i => i.id === id);
+    if(!x) return;
+    selectedId = id;
+
+    $("infoCompany").textContent = x.company;
+    $("infoOwner").textContent = x.owner;
+    $("infoCat").textContent = x.category;
+    $("infoPhone").textContent = x.phone;
+    $("infoService").textContent = x.service;
+
+    $("linkTel").href = telLink(x.phone);
+    $("linkWa").href  = waLink(x.phone);
+
+    $("infoBox").classList.add("show");
+  }
+
+  async function copyText(text){
+    try{
+      await navigator.clipboard.writeText(text);
+      showMsg("call","Gekopieerd ✅","ok");
+    }catch(e){
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+      showMsg("call","Gekopieerd ✅","ok");
+    }
+  }
+
+  function exportCSV(){
+    const rows = [["Categorie","Bedrijf","Eigenaar","Telefoon","Service","CreatedAt","UpdatedAt"]];
+    items.forEach(x => rows.push([
+      x.category, x.company, x.owner, x.phone, x.service, x.createdAt||"", x.updatedAt||""
+    ]));
+    const csv = rows.map(r => r.map(cell => {
+      const s = String(cell ?? "");
+      return /[",\n]/.test(s) ? `"${s.replaceAll('"','""')}"` : s;
+    }).join(",")).join("\n");
+
+    const blob = new Blob([csv], {type:"text/csv;charset=utf-8"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `service-agenda-${new Date().toISOString().slice(0,10)}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showMsg(activeTab(), "CSV export gestart ✅", "ok");
+  }
+
+  function clearAll(){
+    const ok = confirm("Alles wissen? Dit verwijdert alles van dit toestel.");
+    if(!ok) return;
+    items = [];
+    saveAll(items);
+    resetAddForm();
+    refreshCallUI();
+    showMsg(activeTab(), "Alles gewist.", "ok");
+    updateCounts();
+  }
+
+  // Intro template (super handig)
+  function makeIntroMessage(x){
+    return [
+      `Bon dia! Mi ta introduci bo ku ${x.company}.`,
+      `E ta hasi: ${x.service}.`,
+      `Bo por tuma kontakto ku e dueño: ${x.owner} (${x.phone}).`,
+      `Bendishon!`
+    ].join("\n");
+  }
+
+  // EVENTS
+  $("tabAdd").addEventListener("click", () => switchTab("add"));
+  $("tabCall").addEventListener("click", () => switchTab("call"));
+
+  $("formAdd").addEventListener("submit", (e) => { e.preventDefault(); upsert(); });
+  $("resetBtn").addEventListener("click", () => resetAddForm());
+  $("deleteBtn").addEventListener("click", () => deleteEditing());
+
+  $("catSelect").addEventListener("change", () => rebuildBizDropdown());
+  $("bizSelect").addEventListener("change", () => showSelected($("bizSelect").value));
+
+  $("copyBtn").addEventListener("click", () => {
+    if(!selectedId) return;
+    const x = items.find(i => i.id === selectedId);
+    if(!x) return;
+    const text = [
+      `${x.category} — ${x.company}`,
+      `Eigenaar: ${x.owner}`,
+      `Tel: ${x.phone}`,
+      `Service: ${x.service}`
+    ].join("\n");
+    copyText(text);
+  });
+
+  $("copyIntroBtn").addEventListener("click", () => {
+    if(!selectedId) return;
+    const x = items.find(i => i.id === selectedId);
+    if(!x) return;
+    copyText(makeIntroMessage(x));
+  });
+
+  $("editBtn").addEventListener("click", () => {
+    if(!selectedId) return;
+    startEditInAdd(selectedId);
+  });
+
+  $("exportBtn").addEventListener("click", () => exportCSV());
+  $("clearAllBtn").addEventListener("click", () => clearAll());
+
+  // INIT
+  updateCounts();
+  refreshCallUI();
+  resetAddForm();
+})();
+</script>
+</body>
+</html>
